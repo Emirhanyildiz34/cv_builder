@@ -80,6 +80,3 @@ lib/
 4. Dalınızı (branch) gönderin (`git push origin feature/YeniOzellik`)
 5. Bir Pull Request açın
 
-## 📝 Lisans
-
-Bu proje MIT Lisansı altında lisanslanmıştır.
