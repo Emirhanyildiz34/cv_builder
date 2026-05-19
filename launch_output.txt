@@ -1,0 +1,11 @@
+=== Launching emulator ===
+=== Launch ERRORLEVEL: 0 ===
+=== Waiting for device to boot ===
+=== Device connected ===
+=== Running Flutter app ===
+Connected devices:
+Chrome (web) • chrome • web-javascript • Google Chrome 144.0.7559.110
+Edge (web)   • edge   • web-javascript • Microsoft Edge 144.0.3719.115
+[1]: Chrome (chrome)
+[2]: Edge (edge)
+Please choose one (or "q" to quit): 

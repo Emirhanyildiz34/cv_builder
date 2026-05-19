@@ -1,0 +1,67 @@
+=== START: Çar 04.03.2026 15:53:59,44 === 
+Running: dart flutter_tools.dart build web 
+Compiling lib\main.dart for the Web...                          
+Unexpected wasm dry run failure (-1073740791):
+
+../../runtime/vm/os_thread.cc: 364: error: Could not start thread DartWorker: 22 (The device does not recognize the command.
+)
+version=3.11.0 (stable) (Mon Feb 9 00:38:07 2026 -0800) on "windows_x64"
+pid=4204, thread=26188, isolate_group=main(000001E879E700D0), isolate=(nil)(0000000000000000)
+os=windows, arch=x64, comp=no, sim=no
+isolate_instructions=1e878bb2bc0, vm_instructions=1e878bac000
+fp=6fadafd230, sp=6fadafd1e8, pc=7ff68fa9af43
+  pc 0x00007ff68fa9af43 fp 0x0000006fadafd230 Dart_IsolateRunnableHeapSizeMetric+0x39e53
+-- End of DumpStackTrace
+  pc 0x0000000000000000 fp 0x0000006fadafe3a8 sp 0x0000000000000000 [Stub] Exit frame
+  pc 0x000001e878bb100c fp 0x0000006fadafe3d0 sp 0x0000006fadafe3b8 [Stub] AllocateObjectSlow+0x38
+  pc 0x000001e878e0ee23 fp 0x0000006fadafe4b8 sp 0x0000006fadafe3e0 [Optimized] _MixinApplication72&InferenceVisitorBase&TypeAnalyzer@81353248.analyzeSwitchExpression+0x3bf
+  pc 0x000001e878e0e4bf fp 0x0000006fadafe548 sp 0x0000006fadafe4c8 [Optimized] InferenceVisitorImpl.visitSwitchExpression+0x73
+  pc 0x000001e8791b5e07 fp 0x0000006fadafe558 sp 0x0000006fadafe558 [Optimized] SwitchExpression.accept1+0x2b
+  pc 0x000001e878bf5c97 fp 0x0000006fadafe5b0 sp 0x0000006fadafe568 [Optimized] InferenceVisitorImpl._inferExpression@75103985+0xc3
+  pc 0x000001e878bf18a8 fp 0x0000006fadafe5f8 sp 0x0000006fadafe5c0 [Optimized] InferenceVisitorImpl.inferExpression+0xcc
+  pc 0x000001e8791b49ae fp 0x0000006fadafe620 sp 0x0000006fadafe608 [Optimized] InferenceVisitorImpl.visitReturnStatement+0xb6
+  pc 0x000001e8791d1b43 fp 0x0000006fadafe630 sp 0x0000006fadafe630 [Optimized] ReturnStatement.accept+0x27
+  pc 0x000001e878ce55b6 fp 0x0000006fadafe668 sp 0x0000006fadafe640 [Optimized] InferenceVisitorImpl.inferStatement+0xde
+  pc 0x000001e8790fa7c8 fp 0x0000006fadafe6c0 sp 0x0000006fadafe678 [Optimized] InferenceVisitorImpl._visitStatements@75103985+0xe8
+  pc 0x000001e8790fa65c fp 0x0000006fadafe700 sp 0x0000006fadafe6d0 [Optimized] InferenceVisitorImpl.visitBlock+0x38
+  pc 0x000001e8791d189f fp 0x0000006fadafe710 sp 0x0000006fadafe710 [Optimized] Block.accept+0x27
+  pc 0x000001e878ce55b6 fp 0x0000006fadafe748 sp 0x0000006fadafe720 [Optimized] InferenceVisitorImpl.inferStatement+0xde
+  pc 0x000001e878d0e091 fp 0x0000006fadafe788 sp 0x0000006fadafe758 [Optimized] TypeInferrerImpl.inferFunctionBody+0x85
+  pc 0x000001e878d0d597 fp 0x0000006fadafe870 sp 0x0000006fadafe798 [Optimized] Resolver._finishFunction@269014164+0x5bb
+  pc 0x000001e878d0cf01 fp 0x0000006fadafea68 sp 0x0000006fadafe880 [Optimized] Resolver.buildFunctionBody+0x345
+  pc 0x000001e878d0cba6 fp 0x0000006fadafeaa0 sp 0x0000006fadafea78 [Optimized] DietListener.buildFunctionBody+0x62
+  pc 0x000001e878f97cc9 fp 0x0000006fadafeae8 sp 0x0000006fadafeab0 [Optimized] DietListener._endClassMethod@451461332+0x1f1
+  pc 0x000001e878f97ac3 fp 0x0000006fadafeaf8 sp 0x0000006fadafeaf8 [Optimized] DietListener.endMethod+0x1f
+  pc 0x000001e878c389b2 fp 0x0000006fadafeb90 sp 0x0000006fadafeb08 [Optimized] Parser.parseMethod+0xf06
+  pc 0x000001e878c36dca fp 0x0000006fadafec88 sp 0x0000006fadafeba0 [Optimized] Parser.parseClassOrMixinOrExtensionOrEnumMemberImpl+0x1432
+  pc 0x000001e878c35947 fp 0x0000006fadafecc0 sp 0x0000006fadafec98 [Optimized] Parser.parseClassOrMixinOrExtensionBody+0xa3
+  pc 0x000001e878c4029e fp 0x0000006fadafed00 sp 0x0000006fadafecd0 [Optimized] Parser.parseClass+0x126
+  pc 0x000001e878c40153 fp 0x0000006fadafed80 sp 0x0000006fadafed10 [Optimized] Parser.parseClassOrNamedMixinApplication+0x33b
+  pc 0x000001e878c3fe04 fp 0x0000006fadafedf0 sp 0x0000006fadafed90 [Optimized] Parser._handleModifiersForClassDeclaration@325022801+0x154
+  pc 0x000001e878c3477e fp 0x0000006fadafee68 sp 0x0000006fadafee00 [Optimized] Parser.parseTopLevelKeywordDeclaration+0x8a
+  pc 0x000001e878c16e38 fp 0x0000006fadafeee0 sp 0x0000006fadafee78 [Optimized] Parser.parseTopLevelDeclarationImpl+0xa8
+  pc 0x000001e878c1698a fp 0x0000006fadafef38 sp 0x0000006fadafeef0 [Optimized] Parser.parseUnit+0x162
+  pc 0x000001e879514226 fp 0x0000006fadafefb8 sp 0x0000006fadafef48 [Optimized] SourceLoader.buildBody+0x13e
+  pc 0x000001e8794228a4 fp 0x0000006fadafefe8 sp 0x0000006fadafefc8 [Optimized] _SuspendState@5048458._createAsyncStarCallback@5048458.<anonymous closure>+0x48
+  pc 0x000001e878bc0e74 fp 0x0000006fadaff068 sp 0x0000006fadafeff8 [Optimized] _rootRunUnary@5048458+0x6c
+  pc 0x000001e878bc0f75 fp 0x0000006fadaff0a8 sp 0x0000006fadaff078 [Optimized] _rootRunUnary@5048458+0x91
+  pc 0x000001e8794239e6 fp 0x0000006fadaff108 sp 0x0000006fadaff0b8 [Optimized] _SuspendState@5048458._awaitCompletedFuture@5048458.run+0x176
+  pc 0x000001e878bc1a5a fp 0x0000006fadaff180 sp 0x0000006fadaff118 [Optimized] _rootRun@5048458+0x86
+  pc 0x000001e878bc1b20 fp 0x0000006fadaff1b8 sp 0x0000006fadaff190 [Optimized] _rootRun@5048458+0x88
+  pc 0x000001e8792f7b61 fp 0x0000006fadaff200 sp 0x0000006fadaff1c8 [Optimized] _CustomZone@5048458.run+0xb9
+  pc 0x000001e8792baea5 fp 0x0000006fadaff228 sp 0x0000006fadaff210 [Optimized] _CustomZone@5048458.bindCallback.<anonymous closure>+0x3d
+  pc 0x000001e878bbd504 fp 0x0000006fadaff248 sp 0x0000006fadaff238 [Optimized] _microtaskLoop@5048458+0xd4
+  pc 0x000001e878bbd379 fp 0x0000006fadaff298 sp 0x0000006fadaff258 [Optimized] _startMicrotaskLoop@5048458+0x29
+  pc 0x000001e878bbd33f fp 0x0000006fadaff2a8 sp 0x0000006fadaff2a8 [Optimized] _startMicrotaskLoop@5048458+0x13
+  pc 0x000001e878bb9486 fp 0x0000006fadaff2c0 sp 0x0000006fadaff2b8 [Optimized] _runPendingImmediateCallback@1026248+0x4a
+  pc 0x000001e878bb9425 fp 0x0000006fadaff2e8 sp 0x0000006fadaff2d0 [Optimized] _RawReceivePort@1026248._handleMessage@1026248+0xcd
+  pc 0x000001e878bb0656 fp 0x0000006fadaff410 sp 0x0000006fadaff2f8 [Stub] Entry frame
+
+Use --no-wasm-dry-run to disable these warnings.
+Font asset "Font-Awesome-7-Brands-Regular-400.otf" was tree-shaken, reducing it from 199352 to 1536 bytes (99.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "Font-Awesome-7-Free-Solid-900.otf" was tree-shaken, reducing it from 410592 to 1648 bytes (99.6% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 1472 bytes (99.4% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 12224 bytes (99.3% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib\main.dart for the Web...                            117,3s
+√ Built build\web
+=== END: errorlevel=0 Çar 04.03.2026 15:57:04,94 === 

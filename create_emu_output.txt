@@ -1,0 +1,18 @@
+=== Creating Flutter emulator ===
+Emulator 'flutter_mobile' created successfully.
+=== ERRORLEVEL: 0 ===
+=== Listing emulators ===
+2 available emulators:
+
+Id             • Name           • Manufacturer • Platform
+
+Pixel_7_API_36 • Pixel 7 API 36 • Google       • android
+flutter_mobile • flutter mobile • Google       • android
+
+To run an emulator, run 'flutter emulators --launch <emulator id>'.
+To create a new emulator, run 'flutter emulators --create [--name xyz]'.
+
+You can find more information on managing emulators at the links below:
+  https://developer.android.com/studio/run/managing-avds
+  https://developer.android.com/studio/command-line/avdmanager
+=== DONE ===
