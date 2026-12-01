@@ -20,11 +20,6 @@ CV Builder, kullanıcıların profesyonel özgeçmişlerini kolayca oluşturmala
 - **Veri Kazıma & Otomasyon**: DrissionPage (LinkedIn Scraper)
 - **Tasarım Konsepti**: Glassmorphism, Material Design 3
 
-## 📸 Ekran Görüntüleri
-
-| Giriş Ekranı | Dashboard (Panel) | CV Detay Ekranı | CV Düzenleme |
-| :---: | :---: | :---: | :---: |
-| *(Görseller buraya eklenebilir)* | *(Görseller buraya eklenebilir)* | *(Görseller buraya eklenebilir)* | *(Görseller buraya eklenebilir)* |
 
 ## 🚀 Kurulum ve Çalıştırma
 
