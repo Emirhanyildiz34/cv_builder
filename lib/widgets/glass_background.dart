@@ -32,7 +32,7 @@ class GlassBackground extends StatelessWidget {
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.purple.withOpacity(0.4),
+                color: Colors.purple.withValues(alpha: 0.4),
               ),
             ),
           ),
@@ -45,7 +45,7 @@ class GlassBackground extends StatelessWidget {
               height: 250,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.orange.withOpacity(0.4),
+                color: Colors.orange.withValues(alpha: 0.4),
               ),
             ),
           ),
@@ -58,7 +58,7 @@ class GlassBackground extends StatelessWidget {
               height: 150,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.pink.withOpacity(0.3),
+                color: Colors.pink.withValues(alpha: 0.3),
               ),
             ),
           ),
@@ -66,7 +66,7 @@ class GlassBackground extends StatelessWidget {
           BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
             child: Container(
-              color: Colors.white.withOpacity(0.0),
+              color: Colors.white.withValues(alpha: 0.0),
             ),
           ),
           // The main content goes over everything

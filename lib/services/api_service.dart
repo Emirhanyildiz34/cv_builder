@@ -1,258 +1,109 @@
 import 'dart:async';
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ApiService {
   static final ApiService _instance = ApiService._internal();
   factory ApiService() => _instance;
   ApiService._internal();
 
-  static const String _defaultHost = 'http://10.0.2.2:8000';
-  static const String _envHost =
-      String.fromEnvironment('API_HOST', defaultValue: _defaultHost);
+  final SupabaseClient _supabase = Supabase.instance.client;
 
-  static const List<String> _fallbackHosts = [
-    'http://127.0.0.1:8000',
-    'http://localhost:8000',
-    _envHost,
-  ];
+  bool get isLoggedIn => _supabase.auth.currentUser != null;
 
-  // Token storage key
-  static const String _tokenKey = 'api_token';
-
-  String? _activeHost;
-  String? _apiToken;
-
-  /// Uygulama başlangıcında token'ı diskten yükle
-  Future<void> init() async {
-    final prefs = await SharedPreferences.getInstance();
-    _apiToken = prefs.getString(_tokenKey);
-  }
-
-  /// Token'ı diske kaydet
-  Future<void> _saveToken(String token) async {
-    _apiToken = token;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_tokenKey, token);
-  }
-
-  /// Token'ı temizle (logout)
-  Future<void> _clearToken() async {
-    _apiToken = null;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_tokenKey);
-  }
-
-  /// Login durumunu kontrol et
-  bool get isLoggedIn => _apiToken != null && _apiToken!.isNotEmpty;
-
-  /// Authorization header'ı ile request yap
-  Map<String, String> get _authHeaders {
-    if (_apiToken != null) {
-      return {'Authorization': 'Bearer $_apiToken'};
-    }
-    return {};
-  }
-
-  List<String> get _hostsToTry {
-    final ordered = <String>[];
-    if (_activeHost != null) ordered.add(_activeHost!);
-    for (final host in _fallbackHosts) {
-      if (!ordered.contains(host)) ordered.add(host);
-    }
-    return ordered;
-  }
-
-  Uri _apiUri(String host, String path) => Uri.parse('$host$path');
-
-  Future<http.Response> _requestWithFallback(
-    Future<http.Response> Function(Uri uri) request,
-    String path, {
-    Duration timeout = const Duration(seconds: 20),
-  }) async {
-    Exception? lastError;
-
-    for (final host in _hostsToTry) {
-      final uri = _apiUri(host, path);
-      try {
-        final response =
-            await request(uri).timeout(timeout);
-        if (response.statusCode < 500) {
-          _activeHost = host;
-          return response;
-        }
-        lastError = Exception('Sunucu hatasi (${response.statusCode})');
-      } on TimeoutException {
-        lastError = TimeoutException('Zaman asimi');
-      } catch (e) {
-        lastError = Exception(e.toString());
-      }
-    }
-
-    throw Exception(
-      'API baglantisi kurulamadi. Sunucunun acik oldugunu kontrol edin. '
-      'Denenen adresler: ${_hostsToTry.join(', ')}. Son hata: ${lastError ?? 'bilinmiyor'}',
-    );
-  }
-
-  // ─── AUTH ───────────────────────────────────────────────────────────────────
-
-  /// Email + password ile giriş yap
   Future<Map<String, dynamic>> login(String email, String password) async {
-    final response = await _requestWithFallback(
-      (uri) => http.post(
-        uri,
-        headers: {'Content-Type': 'application/json'},
-        body: json.encode({'email': email, 'password': password}),
-      ),
-      '/api/login',
-    );
-
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      if (data['token'] != null) {
-        await _saveToken(data['token']);
+    try {
+      final response = await _supabase.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
+      if (response.user == null) {
+        throw Exception('Giriş yapılamadı.');
       }
-      return data;
+      return {'user': response.user!.toJson()};
+    } on AuthException catch (e) {
+      if (e.message.contains('Invalid login credentials')) {
+        throw Exception('E-posta veya şifre hatalı. Lütfen bilgilerinizi kontrol edin.');
+      }
+      throw Exception(e.message);
+    } catch (e) {
+      throw Exception('Bir hata oluştu: $e');
     }
-    if (response.statusCode == 401) {
-      throw Exception('E-posta veya şifre hatalı.');
-    }
-    throw Exception('Giriş yapılamadı (${response.statusCode})');
   }
 
-  /// Yeni hesap oluştur
   Future<Map<String, dynamic>> register(
       String fullName, String email, String password) async {
-    final response = await _requestWithFallback(
-      (uri) => http.post(
-        uri,
-        headers: {'Content-Type': 'application/json'},
-        body: json.encode(
-            {'full_name': fullName, 'email': email, 'password': password}),
-      ),
-      '/api/register',
-    );
-
-    if (response.statusCode == 200 || response.statusCode == 201) {
-      final data = json.decode(response.body);
-      if (data['token'] != null) {
-        await _saveToken(data['token']);
-      }
-      return data;
-    }
-    if (response.statusCode == 409) {
-      throw Exception('Bu e-posta adresi zaten kayıtlı.');
-    }
-    throw Exception('Kayıt olunamadı (${response.statusCode})');
-  }
-
-  /// Çıkış yap
-  Future<void> logout() async {
     try {
-      await _requestWithFallback(
-        (uri) => http.post(uri, headers: _authHeaders),
-        '/api/logout',
+      final response = await _supabase.auth.signUp(
+        email: email,
+        password: password,
+        data: {'full_name': fullName},
       );
-    } catch (_) {}
-    await _clearToken();
-    _activeHost = null;
+      if (response.user == null) {
+        throw Exception('Kayıt olunamadı.');
+      }
+      return {'user': response.user!.toJson()};
+    } on AuthException catch (e) {
+      throw Exception(e.message);
+    } catch (e) {
+      throw Exception('Bir hata oluştu: $e');
+    }
   }
 
-  // ─── CV ─────────────────────────────────────────────────────────────────────
+  Future<void> logout() async {
+    await _supabase.auth.signOut();
+  }
 
   Future<List<dynamic>> fetchCVs() async {
-    final response = await _requestWithFallback(
-      (uri) => http.get(uri, headers: _authHeaders),
-      '/api/cvs',
-    );
-
-    if (response.statusCode == 200) {
-      return json.decode(response.body);
-    }
-    if (response.statusCode == 401) {
-      await _clearToken();
-      throw Exception('Oturum süresi doldu. Lütfen tekrar giriş yapın.');
-    }
-    throw Exception('CV listesi alinamadi (${response.statusCode})');
+    final userId = _supabase.auth.currentUser?.id;
+    if (userId == null) throw Exception('Oturum süresi doldu. Lütfen tekrar giriş yapın.');
+    
+    final data = await _supabase
+        .from('cvs')
+        .select()
+        .eq('user_id', userId)
+        .order('created_at', ascending: false);
+    return data;
   }
 
   Future<Map<String, dynamic>> fetchCVDetail(int id) async {
-    final response = await _requestWithFallback(
-      (uri) => http.get(uri, headers: _authHeaders),
-      '/api/cvs/$id',
-    );
-
-    if (response.statusCode == 200) {
-      return json.decode(response.body);
-    }
-    if (response.statusCode == 401) {
-      await _clearToken();
-      throw Exception('Oturum süresi doldu. Lütfen tekrar giriş yapın.');
-    }
-    throw Exception('CV detayi alinamadi (${response.statusCode})');
+    final data = await _supabase.from('cvs').select().eq('id', id).single();
+    return data;
   }
 
   Future<Map<String, dynamic>> processLinkedIn(String url) async {
-    // Form verisi gönderimi (x-www-form-urlencoded)
-    final headers = {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      ..._authHeaders,
-    };
-    final response = await _requestWithFallback(
-      (uri) => http.post(
-        uri,
-        headers: headers,
+    try {
+      final response = await _supabase.functions.invoke(
+        'process_linkedin',
         body: {'linkedin_url': url},
-      ),
-      '/api/linkedin/process',
-      timeout: const Duration(minutes: 3),
-    );
-
-    if (response.statusCode == 200) {
-      return json.decode(response.body);
+      ).timeout(const Duration(seconds: 45));
+      if (response.status == 200) {
+        return response.data;
+      } else {
+        throw Exception(response.data['message'] ?? 'Bir hata oluştu');
+      }
+    } on TimeoutException {
+      throw TimeoutException('İşlem zaman aşımına uğradı');
+    } catch (e) {
+      throw Exception('LinkedIn profili işlenemedi: $e');
     }
-    if (response.statusCode == 401) {
-      await _clearToken();
-      throw Exception('Oturum süresi doldu. Lütfen tekrar giriş yapın.');
-    }
-    throw Exception('LinkedIn profili islenemedi (${response.statusCode})');
   }
 
   Future<bool> deleteCV(int id) async {
-    final response = await _requestWithFallback(
-      (uri) => http.delete(uri, headers: _authHeaders),
-      '/api/cvs/$id',
-    );
-    if (response.statusCode == 401) {
-      await _clearToken();
-    }
-    return response.statusCode == 200;
+    await _supabase.from('cvs').delete().eq('id', id);
+    return true; 
   }
 
   Future<bool> updateCV(int id, Map<String, dynamic> data) async {
-    final headers = {
-      'Content-Type': 'application/json',
-      ..._authHeaders,
-    };
-    final response = await _requestWithFallback(
-      (uri) => http.put(
-        uri,
-        headers: headers,
-        body: json.encode(data),
-      ),
-      '/api/cvs/$id',
-    );
-    if (response.statusCode == 401) {
-      await _clearToken();
-    }
-    return response.statusCode == 200;
+    await _supabase.from('cvs').update(data).eq('id', id);
+    return true;
   }
 
   String getPdfUrl(int id) {
-    final host = _activeHost ?? _envHost;
-    return '$host/cv/$id/pdf';
+    // TODO: PDF generation should be handled locally or via Supabase Storage
+    return 'https://supabase.co/dummy.pdf';
+  }
+
+  Future<void> init() async {
+    // Initialization is handled in main.dart via Supabase.initialize
   }
 }

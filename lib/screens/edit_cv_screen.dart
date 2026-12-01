@@ -111,39 +111,44 @@ class _EditCVScreenState extends State<EditCVScreen> {
       body: GlassBackground(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(top: kToolbarHeight + 40, left: 20.0, right: 20.0, bottom: 40.0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              GlassContainer(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    _buildTextField('Ad Soyad', _nameController, isRequired: true),
-                    _buildTextField('Ünvan', _titleController),
-                    _buildTextField('E-posta', _emailController, keyboardType: TextInputType.emailAddress),
-                    _buildTextField('Telefon', _phoneController, keyboardType: TextInputType.phone),
-                    _buildTextField('Konum', _locationController),
-                    _buildTextField('Özet / Hakkında', _summaryController, maxLines: 5),
-                  ]
-                ),
-              ),
-              const SizedBox(height: 32),
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: _isLoading ? null : _saveChanges,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GlassContainer(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      children: [
+                        _buildTextField('Ad Soyad', _nameController, isRequired: true),
+                        _buildTextField('Ünvan', _titleController),
+                        _buildTextField('E-posta', _emailController, keyboardType: TextInputType.emailAddress),
+                        _buildTextField('Telefon', _phoneController, keyboardType: TextInputType.phone),
+                        _buildTextField('Konum', _locationController),
+                        _buildTextField('Özet / Hakkında', _summaryController, maxLines: 5),
+                      ]
+                    ),
                   ),
-                  child: const Text('Değişiklikleri Kaydet', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                ),
+                  const SizedBox(height: 32),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: _isLoading ? null : _saveChanges,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blueAccent,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      ),
+                      child: const Text('Değişiklikleri Kaydet', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -157,7 +162,7 @@ class _EditCVScreenState extends State<EditCVScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: TextStyle(fontWeight: FontWeight.w600, color: Colors.white.withOpacity(0.9))),
+          Text(label, style: TextStyle(fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.9))),
           const SizedBox(height: 8),
           TextFormField(
             controller: controller,
@@ -166,7 +171,7 @@ class _EditCVScreenState extends State<EditCVScreen> {
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
               filled: true,
-              fillColor: Colors.white.withOpacity(0.1),
+              fillColor: Colors.white.withValues(alpha: 0.1),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
               enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
             ),

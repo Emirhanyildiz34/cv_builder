@@ -163,7 +163,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.folder_open, size: 80, color: Colors.white.withOpacity(0.8)),
+            Icon(Icons.folder_open, size: 80, color: Colors.white.withValues(alpha: 0.8)),
             const SizedBox(height: 16),
             const Text(
               'Henüz CV Yok',
@@ -172,7 +172,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(height: 8),
             Text(
               'İlk CV\'nizi oluşturarak başlayın.',
-              style: TextStyle(color: Colors.white.withOpacity(0.7)),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
             ),
           ],
         ),
@@ -230,7 +230,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             cv['title'] ?? 'Ünvan Yok',
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.white.withOpacity(0.7),
+                              color: Colors.white.withValues(alpha: 0.7),
                             ),
                           ),
                         ],
@@ -271,7 +271,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           child: Text(
                             cv['location'],
                             style: TextStyle(
-                                fontSize: 12, color: Colors.white.withOpacity(0.7)),
+                                fontSize: 12, color: Colors.white.withValues(alpha: 0.7)),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),

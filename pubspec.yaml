@@ -16,6 +16,8 @@ dependencies:
   url_launcher: ^6.1.12
   share_plus: ^7.1.0
   shared_preferences: ^2.2.0
+  supabase_flutter: ^2.16.0
+  flutter_dotenv: ^6.0.1
 
 dev_dependencies:
   flutter_test:
@@ -24,3 +26,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - .env

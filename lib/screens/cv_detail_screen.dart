@@ -75,7 +75,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
             const SizedBox(height: 12),
             SelectableText(text,
                 style: TextStyle(
-                    fontSize: 13, color: Colors.white.withOpacity(0.9))),
+                    fontSize: 13, color: Colors.white.withValues(alpha: 0.9))),
           ],
         ),
         actions: [
@@ -176,7 +176,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 13,
-                              color: Colors.white.withOpacity(0.6))),
+                              color: Colors.white.withValues(alpha: 0.6))),
                       const SizedBox(height: 20),
                       ElevatedButton.icon(
                         onPressed: _refreshDetail,
@@ -230,7 +230,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                     badge: null,
                     child: Text(cv['summary'].toString(),
                         style: TextStyle(
-                            color: Colors.white.withOpacity(0.85),
+                            color: Colors.white.withValues(alpha: 0.85),
                             height: 1.6,
                             fontSize: 14)),
                   ),
@@ -356,7 +356,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
           Text(
             cv['title']?.toString() ?? '',
             style: TextStyle(
-                fontSize: 16, color: Colors.white.withOpacity(0.8)),
+                fontSize: 16, color: Colors.white.withValues(alpha: 0.8)),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
@@ -385,11 +385,11 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(icon, size: 16, color: Colors.white.withOpacity(0.7)),
+        Icon(icon, size: 16, color: Colors.white.withValues(alpha: 0.7)),
         const SizedBox(width: 8),
         Flexible(
           child: Text(text,
-              style: TextStyle(color: Colors.white.withOpacity(0.8)),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.8)),
               overflow: TextOverflow.ellipsis),
         ),
       ],
@@ -424,7 +424,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.15),
+                        color: color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(icon, size: 20, color: color),
@@ -442,7 +442,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: color.withOpacity(0.15),
+                          color: color.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(badge,
@@ -457,7 +457,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                       turns: open ? 0.5 : 0.0,
                       duration: const Duration(milliseconds: 250),
                       child: Icon(Icons.keyboard_arrow_down_rounded,
-                          color: Colors.white.withOpacity(0.5), size: 24),
+                          color: Colors.white.withValues(alpha: 0.5), size: 24),
                     ),
                   ],
                 ),
@@ -472,7 +472,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Divider(
-                        color: Colors.white.withOpacity(0.1), height: 1),
+                        color: Colors.white.withValues(alpha: 0.1), height: 1),
                     const SizedBox(height: 16),
                     child,
                   ],
@@ -501,7 +501,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: exp['logo_url'] != null
@@ -523,20 +523,20 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                         fontWeight: FontWeight.w600, color: Colors.white)),
                 Text(exp['company']?.toString() ?? '',
                     style: TextStyle(
-                        color: Colors.white.withOpacity(0.8), fontSize: 14)),
+                        color: Colors.white.withValues(alpha: 0.8), fontSize: 14)),
                 const SizedBox(height: 2),
                 Text(
                     _formatDateRange(exp['start_date'], exp['end_date']),
                     style: TextStyle(
                         fontSize: 12,
-                        color: Colors.white.withOpacity(0.5))),
+                        color: Colors.white.withValues(alpha: 0.5))),
                 if (exp['description'] != null &&
                     exp['description'].toString().isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(exp['description'].toString(),
                       style: TextStyle(
                           fontSize: 13,
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                           height: 1.5)),
                 ],
               ],
@@ -558,7 +558,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: edu['logo_url'] != null
@@ -567,9 +567,9 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                     child: Image.network(edu['logo_url'],
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => Icon(Icons.school,
-                            color: Colors.white.withOpacity(0.8))))
+                            color: Colors.white.withValues(alpha: 0.8))))
                 : Icon(Icons.school,
-                    color: Colors.white.withOpacity(0.8)),
+                    color: Colors.white.withValues(alpha: 0.8)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -582,19 +582,19 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                 if (edu['degree'] != null)
                   Text(edu['degree'].toString(),
                       style: TextStyle(
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                           fontSize: 14)),
                 if (edu['field'] != null)
                   Text(edu['field'].toString(),
                       style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 13)),
                 const SizedBox(height: 2),
                 Text(
                     _formatDateRange(edu['start_date'], edu['end_date']),
                     style: TextStyle(
                         fontSize: 12,
-                        color: Colors.white.withOpacity(0.5))),
+                        color: Colors.white.withValues(alpha: 0.5))),
               ],
             ),
           ),
@@ -608,13 +608,13 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Text(name,
           style: TextStyle(
-              fontSize: 13, color: Colors.white.withOpacity(0.9))),
+              fontSize: 13, color: Colors.white.withValues(alpha: 0.9))),
     );
   }
 
@@ -652,13 +652,13 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                 if (cert['issuer'] != null)
                   Text(cert['issuer'].toString(),
                       style: TextStyle(
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                           fontSize: 14)),
                 if (cert['issue_date'] != null)
                   Text(cert['issue_date'].toString(),
                       style: TextStyle(
                           fontSize: 12,
-                          color: Colors.white.withOpacity(0.5))),
+                          color: Colors.white.withValues(alpha: 0.5))),
               ],
             ),
           ),
@@ -715,7 +715,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                   _formatDateRange(proj['start_date'], proj['end_date']),
                   style: TextStyle(
                       fontSize: 12,
-                      color: Colors.white.withOpacity(0.5))),
+                      color: Colors.white.withValues(alpha: 0.5))),
             ),
           if (proj['description'] != null &&
               proj['description'].toString().isNotEmpty)
@@ -724,7 +724,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
               child: Text(proj['description'].toString(),
                   style: TextStyle(
                       fontSize: 13,
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                       height: 1.5)),
             ),
         ],
@@ -761,20 +761,20 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                     award['issuer'].toString().isNotEmpty)
                   Text(award['issuer'].toString(),
                       style: TextStyle(
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                           fontSize: 14)),
                 if (award['date'] != null)
                   Text(award['date'].toString(),
                       style: TextStyle(
                           fontSize: 12,
-                          color: Colors.white.withOpacity(0.5))),
+                          color: Colors.white.withValues(alpha: 0.5))),
                 if (award['description'] != null &&
                     award['description'].toString().isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Text(award['description'].toString(),
                       style: TextStyle(
                           fontSize: 13,
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                           height: 1.5)),
                 ],
               ],
@@ -814,7 +814,7 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                     vol['organization'].toString().isNotEmpty)
                   Text(vol['organization'].toString(),
                       style: TextStyle(
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                           fontSize: 14)),
                 if (vol['start_date'] != null ||
                     vol['end_date'] != null)
@@ -822,14 +822,14 @@ class _CVDetailScreenState extends State<CVDetailScreen> {
                       _formatDateRange(vol['start_date'], vol['end_date']),
                       style: TextStyle(
                           fontSize: 12,
-                          color: Colors.white.withOpacity(0.5))),
+                          color: Colors.white.withValues(alpha: 0.5))),
                 if (vol['description'] != null &&
                     vol['description'].toString().isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Text(vol['description'].toString(),
                       style: TextStyle(
                           fontSize: 13,
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                           height: 1.5)),
                 ],
               ],

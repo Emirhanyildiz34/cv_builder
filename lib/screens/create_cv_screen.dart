@@ -122,109 +122,114 @@ class _CreateCVScreenState extends State<CreateCVScreen> {
                   right: 24.0,
                   bottom: 24.0,
                 ),
-                child: GlassContainer(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'LinkedIn ile Ice Aktar',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'LinkedIn profil URL\'nizi girin, gerisini yapay zeka halletsin.',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white.withOpacity(0.8),
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-                      Text(
-                        'LinkedIn URL',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white.withOpacity(0.9),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      GlassContainer(
-                        opacity: 0.1,
-                        child: TextField(
-                          controller: _urlController,
-                          style: const TextStyle(color: Colors.white),
-                          decoration: InputDecoration(
-                            hintText: 'https://www.linkedin.com/in/username',
-                            hintStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
-                            prefixIcon: const Icon(
-                              FontAwesomeIcons.linkedin,
-                              size: 20,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 600),
+                    child: GlassContainer(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'LinkedIn ile Ice Aktar',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
                               color: Colors.white,
                             ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide.none,
-                            ),
-                            errorText: _errorMessage,
                           ),
-                          keyboardType: TextInputType.url,
-                          onSubmitted: (_) => _handleSubmit(),
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 56,
-                        child: ElevatedButton(
-                          onPressed: _isLoading ? null : _handleSubmit,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                          const SizedBox(height: 8),
+                          Text(
+                            'LinkedIn profil URL\'nizi girin, gerisini yapay zeka halletsin.',
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.white.withValues(alpha: 0.8),
                             ),
-                            elevation: 0,
                           ),
-                          child: _isLoading
-                              ? const SizedBox(
-                                  width: 24,
-                                  height: 24,
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 3,
-                                  ),
-                                )
-                              : const Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      'CV Olustur',
-                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                                    ),
-                                    SizedBox(width: 8),
-                                    Icon(FontAwesomeIcons.wandMagicSparkles, size: 16),
-                                  ],
+                          const SizedBox(height: 32),
+                          Text(
+                            'LinkedIn URL',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white.withValues(alpha: 0.9),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          GlassContainer(
+                            opacity: 0.1,
+                            child: TextField(
+                              controller: _urlController,
+                              style: const TextStyle(color: Colors.white),
+                              decoration: InputDecoration(
+                                hintText: 'https://www.linkedin.com/in/username',
+                                hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
+                                prefixIcon: const Icon(
+                                  FontAwesomeIcons.linkedin,
+                                  size: 20,
+                                  color: Colors.white,
                                 ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Center(
-                        child: Text(
-                          '*Profilinizin herkese acik oldugundan emin olun.',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.white.withOpacity(0.6),
-                            fontStyle: FontStyle.italic,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide.none,
+                                ),
+                                errorText: _errorMessage,
+                              ),
+                              keyboardType: TextInputType.url,
+                              onSubmitted: (_) => _handleSubmit(),
+                            ),
                           ),
-                        ),
+                          const SizedBox(height: 24),
+                          SizedBox(
+                            width: double.infinity,
+                            height: 56,
+                            child: ElevatedButton(
+                              onPressed: _isLoading ? null : _handleSubmit,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF2563EB),
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                elevation: 0,
+                              ),
+                              child: _isLoading
+                                  ? const SizedBox(
+                                      width: 24,
+                                      height: 24,
+                                      child: CircularProgressIndicator(
+                                        color: Colors.white,
+                                        strokeWidth: 3,
+                                      ),
+                                    )
+                                  : const Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          'CV Olustur',
+                                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                        ),
+                                        SizedBox(width: 8),
+                                        Icon(FontAwesomeIcons.wandMagicSparkles, size: 16),
+                                      ],
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Center(
+                            child: Text(
+                              '*Profilinizin herkese acik oldugundan emin olun.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.white.withValues(alpha: 0.6),
+                                fontStyle: FontStyle.italic,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -248,25 +253,25 @@ class _CreateCVScreenState extends State<CreateCVScreen> {
                         Text(
                           _statusSteps[_statusStepIndex],
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.85)),
+                          style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.85)),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'Gecen sure: ${_elapsedSeconds}s',
-                          style: TextStyle(fontSize: 11, color: Colors.white.withOpacity(0.7)),
+                          style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.7)),
                         ),
                         if (_elapsedSeconds >= 20) ...[
                           const SizedBox(height: 4),
                           Text(
                             'Sunucu yogun olabilir, islem devam ediyor...',
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 11, color: Colors.white.withOpacity(0.65)),
+                            style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.65)),
                           ),
                         ],
                         const SizedBox(height: 2),
                         Text(
                           'Bu islem 15-30 saniye surebilir.',
-                          style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7)),
+                          style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.7)),
                         ),
                       ],
                     ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'screens/login_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'services/api_service.dart';
@@ -7,7 +9,12 @@ final ApiService apiService = ApiService();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await apiService.init(); // Kaydedilmiş cookie'yi yükle
+  await dotenv.load(fileName: ".env");
+  await Supabase.initialize(
+    url: dotenv.env['SUPABASE_URL'] ?? '',
+    anonKey: dotenv.env['SUPABASE_ANON_KEY'] ?? '',
+  );
+  await apiService.init(); 
   runApp(const LinkedIn2CVApp());
 }
 

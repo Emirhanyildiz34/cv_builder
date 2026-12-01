@@ -23,12 +23,8 @@ class _RegisterScreenState extends State<RegisterScreen>
   late Animation<double> _fadeAnim;
   late Animation<Offset> _slideAnim;
 
-  static const Color _bgDark = Color(0xFF0D1117);
-  static const Color _cardDark = Color(0xFF161B22);
   static const Color _accent = Color(0xFFE2B93B);
   static const Color _textMuted = Color(0xFF8B949E);
-  static const Color _border = Color(0xFF30363D);
-  static const Color _inputBg = Color(0xFF0D1117);
 
   @override
   void initState() {
@@ -92,91 +88,94 @@ class _RegisterScreenState extends State<RegisterScreen>
               child: SingleChildScrollView(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-                child: GlassContainer(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 10),
-                    // Logo
-                    _buildLogo(),
-                    const SizedBox(height: 14),
-                    const Text(
-                      'Hesap Oluştur',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    const Text(
-                      'Hemen ücretsiz kayıt olun ve CV\'nizi oluşturun',
-                      style: TextStyle(fontSize: 13, color: _textMuted),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 32),
-                    // Name Field
-                    _buildInputField(
-                      controller: _nameController,
-                      hint: 'Ad Soyad',
-                      icon: Icons.person_outline,
-                    ),
-                    const SizedBox(height: 14),
-                    // Email Field
-                    _buildInputField(
-                      controller: _emailController,
-                      hint: 'E-posta',
-                      icon: Icons.mail_outline,
-                    ),
-                    const SizedBox(height: 14),
-                    // Password Field
-                    _buildPasswordField(
-                      controller: _passwordController,
-                      hint: 'Şifre',
-                      obscure: _obscurePassword,
-                      toggle: () =>
-                          setState(() => _obscurePassword = !_obscurePassword),
-                    ),
-                    const SizedBox(height: 14),
-                    // Confirm Password
-                    _buildPasswordField(
-                      controller: _confirmPasswordController,
-                      hint: 'Şifre Tekrar',
-                      obscure: _obscureConfirm,
-                      toggle: () =>
-                          setState(() => _obscureConfirm = !_obscureConfirm),
-                    ),
-                    const SizedBox(height: 24),
-                    // Register Button
-                    _buildRegisterButton(),
-                    const SizedBox(height: 28),
-                    // Login Link
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text(
-                          'Zaten hesabınız var mı?  ',
-                          style: TextStyle(color: _textMuted, fontSize: 14),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 500),
+                  child: GlassContainer(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(height: 10),
+                      // Logo
+                      _buildLogo(),
+                      const SizedBox(height: 14),
+                      const Text(
+                        'Hesap Oluştur',
+                        style: TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                          letterSpacing: 0.5,
                         ),
-                        GestureDetector(
-                          onTap: () => Navigator.pop(context),
-                          child: const Text(
-                            'Giriş Yap',
-                            style: TextStyle(
-                              color: _accent,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Hemen ücretsiz kayıt olun ve CV\'nizi oluşturun',
+                        style: TextStyle(fontSize: 13, color: _textMuted),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 32),
+                      // Name Field
+                      _buildInputField(
+                        controller: _nameController,
+                        hint: 'Ad Soyad',
+                        icon: Icons.person_outline,
+                      ),
+                      const SizedBox(height: 14),
+                      // Email Field
+                      _buildInputField(
+                        controller: _emailController,
+                        hint: 'E-posta',
+                        icon: Icons.mail_outline,
+                      ),
+                      const SizedBox(height: 14),
+                      // Password Field
+                      _buildPasswordField(
+                        controller: _passwordController,
+                        hint: 'Şifre',
+                        obscure: _obscurePassword,
+                        toggle: () =>
+                            setState(() => _obscurePassword = !_obscurePassword),
+                      ),
+                      const SizedBox(height: 14),
+                      // Confirm Password
+                      _buildPasswordField(
+                        controller: _confirmPasswordController,
+                        hint: 'Şifre Tekrar',
+                        obscure: _obscureConfirm,
+                        toggle: () =>
+                            setState(() => _obscureConfirm = !_obscureConfirm),
+                      ),
+                      const SizedBox(height: 24),
+                      // Register Button
+                      _buildRegisterButton(),
+                      const SizedBox(height: 28),
+                      // Login Link
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text(
+                            'Zaten hesabınız var mı?  ',
+                            style: TextStyle(color: _textMuted, fontSize: 14),
+                          ),
+                          GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: const Text(
+                              'Giriş Yap',
+                              style: TextStyle(
+                                color: _accent,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                  ],
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                  ),
                 ),
-              ),
+                ),
               ),
             ),
           ),
@@ -198,7 +197,7 @@ class _RegisterScreenState extends State<RegisterScreen>
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0A66C2).withOpacity(0.4),
+            color: const Color(0xFF0A66C2).withValues(alpha: 0.4),
             blurRadius: 24,
             spreadRadius: 2,
           ),

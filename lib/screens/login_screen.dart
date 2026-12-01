@@ -23,13 +23,9 @@ class _LoginScreenState extends State<LoginScreen>
   late Animation<Offset> _slideAnim;
 
   // Design colors
-  static const Color _bgDark = Color(0xFF0D1117);
-  static const Color _cardDark = Color(0xFF161B22);
   static const Color _accent = Color(0xFFE2B93B);
   static const Color _accentLight = Color(0xFFF5D76E);
   static const Color _textMuted = Color(0xFF8B949E);
-  static const Color _border = Color(0xFF30363D);
-  static const Color _inputBg = Color(0xFF0D1117);
 
   @override
   void initState() {
@@ -107,94 +103,97 @@ class _LoginScreenState extends State<LoginScreen>
               child: SingleChildScrollView(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-                child: GlassContainer(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 20),
-                    // Logo
-                    _buildLogo(),
-                    const SizedBox(height: 16),
-                    // App Name
-                    const Text(
-                      'LinkedIn2CV',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        letterSpacing: 1.2,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'LinkedIn profilinizi profesyonel CV\'ye dönüştürün',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: _textMuted,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 40),
-                    // Email Field
-                    _buildInputField(
-                      controller: _emailController,
-                      hint: 'E-posta',
-                      icon: Icons.mail_outline,
-                    ),
-                    const SizedBox(height: 16),
-                    // Password Field
-                    _buildPasswordField(),
-                    const SizedBox(height: 12),
-                    // Forgot Password
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: () {},
-                        child: const Text(
-                          'Şifremi Unuttum',
-                          style: TextStyle(
-                            color: _accentLight,
-                            fontSize: 13,
-                          ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 500),
+                  child: GlassContainer(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(height: 20),
+                      // Logo
+                      _buildLogo(),
+                      const SizedBox(height: 16),
+                      // App Name
+                      const Text(
+                        'LinkedIn2CV',
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                          letterSpacing: 1.2,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    // Login Button
-                    _buildLoginButton(),
-                    const SizedBox(height: 32),
-                    // Register Link
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text(
-                          'Hesabınız yok mu?  ',
-                          style: TextStyle(color: _textMuted, fontSize: 14),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'LinkedIn profilinizi profesyonel CV\'ye dönüştürün',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: _textMuted,
                         ),
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => const RegisterScreen()),
-                            );
-                          },
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 40),
+                      // Email Field
+                      _buildInputField(
+                        controller: _emailController,
+                        hint: 'E-posta',
+                        icon: Icons.mail_outline,
+                      ),
+                      const SizedBox(height: 16),
+                      // Password Field
+                      _buildPasswordField(),
+                      const SizedBox(height: 12),
+                      // Forgot Password
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () {},
                           child: const Text(
-                            'Hemen Kayıt Olun',
+                            'Şifremi Unuttum',
                             style: TextStyle(
-                              color: _accent,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
+                              color: _accentLight,
+                              fontSize: 13,
                             ),
                           ),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                  ],
+                      ),
+                      const SizedBox(height: 8),
+                      // Login Button
+                      _buildLoginButton(),
+                      const SizedBox(height: 32),
+                      // Register Link
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text(
+                            'Hesabınız yok mu?  ',
+                            style: TextStyle(color: _textMuted, fontSize: 14),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => const RegisterScreen()),
+                              );
+                            },
+                            child: const Text(
+                              'Hemen Kayıt Olun',
+                              style: TextStyle(
+                                color: _accent,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                    ],
+                  ),
                 ),
-              ),
+                ),
               ),
             ),
           ),
@@ -216,7 +215,7 @@ class _LoginScreenState extends State<LoginScreen>
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0A66C2).withOpacity(0.4),
+            color: const Color(0xFF0A66C2).withValues(alpha: 0.4),
             blurRadius: 24,
             spreadRadius: 2,
           ),
